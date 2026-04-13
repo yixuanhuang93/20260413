@@ -1,0 +1,87 @@
+/* 基本重設 */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #05142d;
+}
+
+/* p5.js 畫布固定於背景 */
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  display: block;
+}
+
+/* Iframe 容器層級 */
+main {
+  position: absolute;
+  top: 50%;
+  left: 58%; 
+  transform: translate(-50%, -50%);
+  width: 70vw;
+  height: 75vh;
+  z-index: 10;
+  pointer-events: none; /* 讓滑鼠點擊穿透到背景 */
+}
+
+iframe {
+  width: 100%;
+  height: 100%;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08); /* 半透明，看得到海草 */
+  backdrop-filter: blur(8px); /* 毛玻璃特效 */
+  pointer-events: auto; 
+  box-shadow: 0 0 30px rgba(0, 170, 255, 0.2);
+}
+
+/* 泡泡導覽選單 */
+nav {
+  position: absolute;
+  left: 30px;
+  bottom: 50px; /* 改為靠左下方顯示，增加「聚落」感 */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 25px;
+  z-index: 20;
+}
+
+/* 泡泡按鈕樣式 */
+.bubble-btn {
+  width: 90px;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+  text-decoration: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.85em;
+  letter-spacing: 1px;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(2px);
+  animation: float 6s infinite ease-in-out;
+}
+
+.bubble-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.8);
+  padding-left: 30px; /* 滑鼠移入的律動感 */
+  box-shadow: 0 0 15px rgba(0, 150, 255, 0.3);
+}
+
+nav a:nth-child(even) { animation-delay: 1s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
