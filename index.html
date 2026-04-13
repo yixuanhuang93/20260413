@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>水底世界：作品展覽</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <script src="libraries/p5.min.js"></script>
+    <script src="libraries/p5.sound.min.js"></script>
+  </head>
+
+  <body>
+    <!-- 泡泡導覽列 -->
+    <nav>
+      <!-- 使用 JavaScript 切換 src，不重新整理頁面 -->
+      <a href="#" onclick="changeWeek('week1/index.html')" class="bubble-btn">第 1 週</a>
+      <a href="#" onclick="changeWeek('week2/index.html')" class="bubble-btn">第 2 週</a>
+      <a href="#" onclick="changeWeek('week3/index.html')" class="bubble-btn">第 3 週</a>
+    </nav>
+
+    <!-- 作品展示區 -->
+    <main>
+      <iframe name="displayFrame" id="display-frame" src="week1/index.html" title="作品展示區" frameborder="0"></iframe>
+    </main>
+
+    <script src="sketch.js"></script>
+    <script>
+      function changeWeek(url) {
+        const frame = document.getElementById('display-frame');
+        frame.src = url;
+        return false; // 防止 <a> 標籤預設跳轉
+      }
+    </script>
+  </body>
+</html>
